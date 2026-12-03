@@ -1,27 +1,89 @@
-## Devvit React Starter
+# Escape 180
 
-A starter to build web applications on Reddit's developer platform
+**One room. One mystery. Three minutes.**
 
-- [Devvit](https://developers.reddit.com/): A way to build and deploy immersive games on Reddit
-- [Vite](https://vite.dev/): For compiling the webView
-- [React](https://react.dev/): For UI
-- [Hono](https://hono.dev/): For backend logic
-- [Tailwind](https://tailwindcss.com/): For styles
-- [TypeScript](https://www.typescriptlang.org/): For type safety
+Escape 180 is an interactive daily escape-room puzzle
+game built natively for Reddit.
 
-## Getting Started
+Developed for Reddit's Game of the Day Hackathon 2026.
 
-> Make sure you have Node 22 downloaded on your machine before running!
+## Features
 
-1. Run `npm create devvit@latest --template=react`
-2. Go through the installation wizard. You will need to create a Reddit account and connect it to Reddit developers
-3. Copy the command on the success page into your terminal
+- 180-second escape challenge
+- Daily randomized puzzles
+- Interactive room and hidden clues
+- Daily competitive leaderboard
+- Consecutive winning streaks
+- Unlimited practice mode
+- Animated room and sound effects
+- Shareable victory results
+- Server-side answer validation
+- Eight ranked guesses per day
+- Responsive mobile and desktop design
 
-## Commands
+## How to Play
 
-- `npm run dev`: Starts a development server where you can develop your application live on Reddit.
-- `npm run build`: Builds your client and server projects
-- `npm run deploy`: Uploads a new version of your app
-- `npm run launch`: Publishes your app for review
-- `npm run login`: Logs your CLI into Reddit
-- `npm run type-check`: Type checks, lints, and prettifies your app
+1. Select Enter the Room.
+2. Inspect the clock, book and painting.
+3. Solve the clues to discover the three-digit code.
+4. Unlock the door within 180 seconds.
+5. Compete for the fastest escape time.
+
+Daily challenges reset at midnight UTC.
+Closing the game does not pause the ranked timer.
+
+## Technology Stack
+
+- Reddit Devvit
+- React
+- TypeScript
+- Tailwind CSS
+- Hono
+- Redis
+- SVG
+- Web Audio API
+- Vite
+
+## Installation
+
+Install the app in an eligible Reddit community
+through the Reddit Developer Platform.
+
+Open the generated game post to begin playing.
+
+## Local Development
+
+Requires Node.js 24.18 or later.
+
+    npm install
+    npm run dev
+
+## Validation
+
+    npm run lint
+    npm run test:types
+    npm run build
+
+## Data Usage
+
+The game uses Reddit user IDs, usernames, daily
+attempts, timestamps and completion scores for
+gameplay, rankings and streak calculations.
+
+Game records are stored using Devvit Redis.
+
+## Developer
+
+Sri Sanidh Maidam
+
+GitHub: https://github.com/sanidh7
+
+For bug reports and support, contact u/sanidh77.
+
+## Acknowledgements
+
+Built using Reddit's Devvit React starter template
+with AI-assisted development.
+
+An independent hackathon submission, not an
+official Reddit game.
