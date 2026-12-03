@@ -1,0 +1,281 @@
+@import 'tailwindcss';
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #09090b;
+  overflow: hidden;
+}
+
+#root {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-main {
+  padding: 0 12px max(24px, env(safe-area-inset-bottom));
+}
+
+.game-content {
+  padding-bottom: 12px;
+}
+
+.game-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin-inline: -12px;
+  padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+  border-bottom: 1px solid rgb(63 63 70 / 55%);
+  background: linear-gradient(180deg, rgb(9 9 11 / 98%), rgb(9 9 11 / 88%));
+  box-shadow: 0 12px 24px rgb(0 0 0 / 22%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.game-timer {
+  display: flex;
+  min-width: 94px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 12px 7px;
+  border: 1px solid rgb(239 68 68 / 34%);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgb(69 10 10 / 72%), rgb(24 10 10 / 94%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 0 22px rgb(127 29 29 / 16%);
+}
+
+.game-timer__label {
+  color: #fca5a5;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+
+.game-timer__clock {
+  color: #f87171;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(1.55rem, 7vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  line-height: 1.08;
+  text-shadow: 0 0 16px rgb(239 68 68 / 30%);
+}
+
+.game-timer--urgent {
+  animation: timer-pulse 1.15s ease-in-out infinite alternate;
+}
+
+.game-progress > div {
+  background: linear-gradient(90deg, #7f1d1d, #ef4444 72%, #fca5a5);
+  box-shadow: 0 0 10px rgb(239 68 68 / 38%);
+}
+
+.room-frame {
+  isolation: isolate;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 45%), inset 0 1px rgb(255 255 255 / 7%);
+}
+
+.room-frame::after {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgb(245 220 178 / 8%);
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+}
+
+.room-door {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 850ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.room-door--open {
+  transform: scaleX(0.22);
+}
+
+.room-hotspot {
+  z-index: 2;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(252 211 77 / 72%);
+  border-radius: 9999px;
+  background: rgb(24 18 10 / 55%);
+  box-shadow: inset 0 0 0 4px rgb(245 158 11 / 9%), 0 0 16px rgb(245 158 11 / 14%);
+  color: #fde68a;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, scale 160ms ease, box-shadow 160ms ease;
+}
+
+.room-hotspot__ring {
+  position: absolute;
+  border: 1px solid rgb(252 211 77 / 54%);
+  border-radius: inherit;
+  animation: hotspot-pulse 2.6s ease-out infinite;
+  inset: -4px;
+  pointer-events: none;
+}
+
+.room-hotspot__ring::after {
+  position: absolute;
+  border: 1px solid rgb(252 211 77 / 24%);
+  border-radius: inherit;
+  content: '';
+  inset: 4px;
+}
+
+.room-hotspot__label {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  padding: 3px 7px;
+  transform: translateX(-50%);
+  border: 1px solid rgb(245 158 11 / 25%);
+  border-radius: 9999px;
+  background: rgb(12 10 8 / 88%);
+  color: #fde68a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.room-hotspot:hover,
+.room-hotspot:focus-visible {
+  scale: 1.08;
+  border-color: #fef3c7;
+  background: rgb(120 75 15 / 58%);
+  box-shadow: 0 0 22px rgb(245 158 11 / 32%);
+  outline: 2px solid rgb(254 243 199 / 90%);
+  outline-offset: 3px;
+}
+
+.room-hotspot:hover .room-hotspot__ring,
+.room-hotspot:focus-visible .room-hotspot__ring {
+  animation-play-state: paused;
+}
+
+.room-inspect-button {
+  min-height: 54px;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.room-inspect-button:hover,
+.room-inspect-button:focus-visible {
+  border-color: rgb(245 158 11 / 56%);
+  outline: 2px solid rgb(245 158 11 / 38%);
+  outline-offset: 2px;
+}
+
+.game-log {
+  border-color: rgb(161 98 7 / 38%);
+  background: linear-gradient(135deg, rgb(39 29 20 / 96%), rgb(24 24 27 / 96%));
+  box-shadow: inset 3px 0 #a16207;
+}
+
+@keyframes hotspot-pulse {
+  0% {
+    opacity: 0.76;
+    scale: 0.92;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+@keyframes timer-pulse {
+  to {
+    border-color: rgb(248 113 113 / 72%);
+    box-shadow: inset 0 1px rgb(255 255 255 / 7%), 0 0 26px rgb(220 38 38 / 32%);
+  }
+}
+
+@media (min-width: 640px) {
+  .game-main {
+    padding-inline: 16px;
+  }
+
+  .game-header {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .game-main {
+    padding-inline: 9px;
+  }
+
+  .game-header {
+    margin-inline: -9px;
+    padding-inline: 9px;
+  }
+
+  .room-hotspot {
+    width: 38px;
+    height: 38px;
+  }
+
+  .room-hotspot__label {
+    padding-inline: 5px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.room-dust {
+  animation: room-dust-float 12s ease-in-out infinite alternate;
+}
+
+@keyframes room-dust-float {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.65;
+  }
+
+  to {
+    transform: translate(7px, -12px);
+    opacity: 1;
+  }
+}
+
